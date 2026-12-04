@@ -1,35 +1,28 @@
 import sys
+from pathlib import Path
 import pandas as pd
 
-# Lettura e ispezione struttura
-data_frame = pd.read_csv(sys.argv[1])
+# input
+cartella_progetto = Path(__file__).parent
+percorso_file = cartella_progetto / "dati/impianto.dat"
+# percorso_file = cartella_progetto / "dati/impianto_rotto.dat"
 
+# Lettura e ispezione struttura
+SENSORI = ["temp_reattore", "press_reattore", "livello_separatore", "portata_alimentazione"]
+
+'''# Lettura e ispezione struttura + aggiunta degli identifiatori di colonna
+data_frame = pd.read_csv(percorso_file, sep=r"\s+", header=None, names=SENSORI)
 print(f"Forma dataset: {data_frame.shape}")
 print(f"Colonne presenti: {list(data_frame.columns)}")
 print(f"Tipi di dato:\n{data_frame.dtypes}")
-# print(f"Prime 5 righe:\n{data_frame.head(5)}")
+print(f"Prime 5 righe:\n{data_frame.head(5)}")
 
-# creazione maschera
-maschera_guasto = (data_frame["guasto"] == 1)
+# identiifo buchi
+print(f"Numero di Nan: \n{data_frame.isna().sum()}")
+'''
 
-# calcolo numero di divisione
-n_guasti = data_frame["guasto"].sum()
-n_senza_guasto = len(data_frame) - n_guasti
-print(f"Numero di guasti: {n_guasti}")
-print(f"Numero senza guasti: {n_senza_guasto}")
+df_sano = pd.read_csv("dati/impianto.dat", sep=r"\s+", header=None, names=SENSORI)
+print("Mancanti file sano:\n", df_sano.isna().sum())
 
-# somme
-somma_con_guasto = data_frame.loc[maschera_guasto, 'temperatura'].sum()
-somma_senza_guasto = data_frame.loc[~maschera_guasto, 'temperatura'].sum()
-
-# medie
-print(f"Media temperature CON guasto: {round(somma_con_guasto / n_guasti, 2)}")
-print(f"Media temperature SENZA guasto: {round(somma_senza_guasto / n_senza_guasto, 2)}")
-
-# temp massima
-print(f"massimo tra ke temperature CON guasto: {data_frame.loc[~maschera_guasto, 'temperatura'].max()}")
-
-# allarmi
-print(f"Numero totale di superamenti soglia: {(data_frame['temperatura'] > 121).sum()}")
-print(f"Numero di falsi allarmi: {((data_frame['temperatura'] > 121) & (~maschera_guasto)).sum()}")
-print(f"Numero di guasti persi: {((data_frame['temperatura'] <= 121) & (maschera_guasto)).sum()}")
+df_rotto = pd.read_csv("dati/impianto_rotto.dat", sep=r"\s+", header=None, names=SENSORI)
+print("\nMancanti file rotto:\n", df_rotto.isna().sum())
