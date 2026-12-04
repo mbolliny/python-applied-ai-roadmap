@@ -5,7 +5,6 @@ import pandas as pd
 # input
 percorso_file = pd.read_csv(sys.argv[1])
 
-
 # Lettura e ispezione struttura
 data_frame = pd.read_csv(percorso_file)
 print(f"Forma dataset: {data_frame.shape}")
