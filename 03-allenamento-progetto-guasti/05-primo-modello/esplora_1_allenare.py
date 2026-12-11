@@ -9,11 +9,11 @@ from sklearn.tree import DecisionTreeClassifier, export_text
 
 # I dati: 6 temperature inventate, con la risposta giusta (0 = normale, 1 = guasto).
 # X ha 2 dimensioni anche con un solo sensore: 6 righe, 1 colonna.
-X = np.array([[120.1], [120.3], [120.2], [121.4], [121.6], [121.5]])
-y = np.array([0, 0, 0, 1, 1, 1])
+X = np.array([[120.1], [120.3], [120.2], [121.4], [121.6], [121.5],[ 120.25]])
+y = np.array([0, 0, 0, 1, 1, 1, 1])
 
 # 1. CREARE: un albero che può fare al massimo UNA domanda (max_depth=1). Non sa ancora niente.
-modello = DecisionTreeClassifier(max_depth=10)
+modello = DecisionTreeClassifier(max_depth=None)
 
 # 2. ALLENARE: gli do gli esempi (X) e le risposte giuste (y).
 #    L'albero cerca la domanda sì/no che sbaglia meno su questi esempi.
