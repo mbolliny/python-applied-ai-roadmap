@@ -8,4 +8,4 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-/02-corso-python-ml-polimi/lez05-numpy-pandas/dati/
+/corso_python_fundamentals_ml/lez05_numpy_pandas/dati/
